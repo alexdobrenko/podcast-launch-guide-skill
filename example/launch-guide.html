@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Podcast] - Episode Launch Guide</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #F5D000;
+            --yellow-soft: #F5D00022;
+            --dark: #1a1a1a;
+            --darker: #111111;
+            --card: #222222;
+            --card-border: #333333;
+            --text: #e8e8e8;
+            --text-muted: #999999;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 30%, #2a2520 0%, var(--darker) 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, var(--yellow-soft) 60deg, transparent 120deg, transparent 240deg, var(--yellow-soft) 300deg, transparent 360deg);
+            animation: slowSpin 30s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes slowSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .podcast-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--yellow);
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.95;
+            color: var(--white);
+            margin-bottom: 0.25em;
+        }
+
+        .hero-title .accent {
+            color: var(--yellow);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .hero-guest {
+            margin-top: 2rem;
+        }
+
+        .hero-guest-name {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-guest-meta {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .launch-pill {
+            display: inline-block;
+            margin-top: 1rem;
+            background: var(--yellow);
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.45rem 1.1rem;
+            border-radius: 100px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--yellow);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Section layout */
+        .section {
+            padding: 4rem 1.5rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .section-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 1.25rem;
+            height: 2px;
+            background: var(--yellow);
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.25rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.25rem;
+            line-height: 1.1;
+        }
+
+        /* Divider */
+        .divider {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .divider hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--card-border), transparent);
+        }
+
+        /* Overview / Intro card */
+        .intro-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--yellow), transparent);
+        }
+
+        .intro-card h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-card > p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.7;
+        }
+
+        /* Amplify table */
+        .amplify-table-wrap {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .amplify-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .amplify-table th {
+            text-align: left;
+            padding: 0.75rem 1.25rem;
+            background: var(--darker);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .amplify-table td {
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--card-border);
+            vertical-align: top;
+        }
+
+        .amplify-table tr:last-child td { border-bottom: none; }
+
+        .amplify-table td:first-child {
+            color: var(--yellow);
+            font-weight: 700;
+            white-space: nowrap;
+            width: 130px;
+        }
+
+        .amplify-table td:nth-child(2) {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .amplify-table td:nth-child(2) a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-style: normal;
+        }
+
+        .amplify-table td:last-child {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        /* Action note */
+        .action-note {
+            background: rgba(245, 208, 0, 0.06);
+            border: 1px solid rgba(245, 208, 0, 0.2);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text);
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .action-note strong {
+            color: var(--yellow);
+        }
+
+        /* Link value */
+        .link-value {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        .link-value:hover { opacity: 0.8; }
+
+        .link-value.placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-style: italic;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* Three ways cards */
+        .ways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .way-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .way-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--yellow), transparent);
+        }
+
+        .way-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--yellow);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        .way-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.6rem;
+        }
+
+        .way-body {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .way-body a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .way-body a:hover { opacity: 0.8; }
+
+        /* Pending button */
+        .btn-pending {
+            display: inline-block;
+            background: var(--card);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            border: 1px dashed var(--card-border);
+            cursor: default;
+            font-style: italic;
+        }
+
+        /* Tagging grid */
+        .tag-group {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag-group-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tag-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: baseline;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.875rem;
+        }
+
+        .tag-row:last-child { border-bottom: none; }
+
+        .tag-platform {
+            color: var(--text-muted);
+            font-weight: 600;
+            min-width: 90px;
+            font-size: 0.8rem;
+        }
+
+        .tag-handle {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .tag-handle a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .tag-handle a:hover { opacity: 0.8; }
+
+        .tag-note {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        /* Help section */
+        .help-section {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .help-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--yellow), transparent);
+        }
+
+        .help-section h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .help-section p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        /*
+         * BUG FIX: .fade-up sections are visible by default (opacity:1, transform:none).
+         * The IntersectionObserver adding .visible is a harmless progressive enhancement.
+         * Content must never depend on the observer firing to be visible.
+         */
+        .fade-up {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer .logo-text {
+            font-weight: 900;
+            font-size: 1.25rem;
+            color: var(--yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .amplify-table td:first-child { width: 90px; }
+            .ways-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="podcast-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                Episode Launch Guide
+            </div>
+            <h1 class="hero-title">[YOUR <span class="accent">PODCAST</span>]</h1>
+            <p class="hero-subtitle">with [Host Name]</p>
+            <div class="hero-guest">
+                <p class="hero-guest-name">[Guest Name]</p>
+                <p class="hero-guest-meta">[Guest's role or org]</p>
+                <span class="launch-pill">Episode live [Launch day], clips through [End date]</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+
+    <!-- WHY THIS SECTION WORKS: Overview - Orient the helper in two seconds. Who this is, what they're looking at, what you're asking of them. The intro card wraps all of this in warm, direct language. The "launch week at a glance" table answers "what's live and when?" without scrolling. If someone does nothing else, they leave knowing the date and the single ask. -->
+    <div class="section fade-up">
+        <span class="section-label">Overview</span>
+        <div class="intro-card">
+            <h2>Hey [Guest] and team!</h2>
+            <p>The episode goes live [Launch day], and [number] short clips roll out over the following week. Everything you need lives in one folder below. Here are a few simple ways to help it land.</p>
+
+            <h3 style="font-size: 1rem; font-weight: 700; color: var(--white); margin-top: 1.75rem; margin-bottom: 1rem;">Launch week at a glance</h3>
+            <div class="amplify-table-wrap" style="margin-bottom: 0;">
+                <table class="amplify-table">
+                    <thead>
+                        <tr>
+                            <th>When</th>
+                            <th>What goes live</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[Launch day]</td>
+                            <td style="color: var(--text); font-style: normal;">Episode goes live</td>
+                        </tr>
+                        <tr>
+                            <td>[Clip 1 date]</td>
+                            <td style="color: var(--text); font-style: normal;">First clip: [Clip 1 title]</td>
+                        </tr>
+                        <tr>
+                            <td>[Clip 2 date]</td>
+                            <td style="color: var(--text); font-style: normal;">Clip: [Clip 2 title]</td>
+                        </tr>
+                        <tr>
+                            <td>[Clip 3 date]</td>
+                            <td style="color: var(--text); font-style: normal;">Clip: [Clip 3 title]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- WHY THIS SECTION WORKS: Assets - One link to all media kills friction. Native video outperforms shared links on every platform. If someone has to go to Spotify, then find the thumbnail separately, then look for the clips - they won't. One folder = one click = much more likely they actually post. This section exists to make that folder the obvious, easy next step. -->
+    <div class="section fade-up">
+        <span class="section-label">Assets</span>
+        <h2 class="section-title">Everything in one folder</h2>
+        <p style="color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 1.5rem; line-height: 1.7;">All clips and cover art live here. Download and post natively - native video outperforms a shared link on every platform.</p>
+
+        <div style="margin-bottom: 0.75rem;">
+            <a href="#" class="link-value">[Link to your assets folder]</a>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin-top: 0.5rem;">Send the link directly once you've set up the folder. Google Drive or Dropbox both work.</p>
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- WHY THIS SECTION WORKS: The Episode - The core artifact. Make listening trivial by surfacing one main share link, then giving platform-specific links for people who already live in one app. The "live at launch" placeholder style is intentional - it signals the guide is designed to be shared before the episode drops, which is when a guest's team is most likely to read it and plan how to help. -->
+    <div class="section fade-up">
+        <span class="section-label">The Episode</span>
+        <h2 class="section-title">Listen and share the episode</h2>
+        <p style="color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 1.5rem; line-height: 1.7;">The one link to share is [your linktree or main landing page]. It goes live with the episode on [Launch day], and we'll flip it on here then.</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <span class="btn-pending">Share link live at launch</span>
+            <span class="btn-pending">YouTube link coming</span>
+            <span class="btn-pending">Spotify link coming</span>
+            <span class="btn-pending">Apple Podcasts link coming</span>
+        </div>
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- WHY THIS SECTION WORKS: Launch Day - Concentrated engagement in the first few hours after an episode drops is the single biggest algorithmic lever on LinkedIn, Instagram, and TikTok. The algorithm reads early velocity as a signal to push the post to more people. This section exists to tell helpers exactly where to go and what to do - not "go find our posts and engage," but "here are the specific posts, go there." That specificity is what converts goodwill into action. -->
+    <div class="section fade-up">
+        <span class="section-label">Launch Day</span>
+        <h2 class="section-title">Launch day: amplify our posts</h2>
+        <p style="color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 1.5rem; line-height: 1.7;">On launch day ([Launch day]), posts go up on [Host]'s LinkedIn, [Host]'s Instagram, and the show's TikTok. A like, comment, or repost in the first few hours is the single biggest lever - that early burst is what the algorithm rewards.</p>
+
+        <div class="amplify-table-wrap">
+            <table class="amplify-table">
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Post</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>[Host]'s LinkedIn</td>
+                        <td><span class="link-value placeholder">Link drops launch day</span></td>
+                    </tr>
+                    <tr>
+                        <td>[Host]'s Instagram</td>
+                        <td><span class="link-value placeholder">Link drops launch day</span></td>
+                    </tr>
+                    <tr>
+                        <td>[Your Podcast] TikTok</td>
+                        <td><span class="link-value placeholder">Link drops launch day</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="action-note">
+            <strong>Pro tip:</strong> On LinkedIn, a comment with a real reaction (one honest sentence) does more than a like. The algorithm reads comments as signal.
+        </div>
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- WHY THIS SECTION WORKS: The Clips - A single-day launch spike is a much weaker outcome than sustained engagement across a week. Short clips dripped out over several days keep the episode surfacing in feeds, give helpers multiple on-ramps to share (not everyone catches the launch day posts), and let you reach different parts of the audience with different angles from the same conversation. This section makes the clip schedule visible and gives each clip a "why it lands" so the helper understands what they're sharing. -->
+    <div class="section fade-up">
+        <span class="section-label">Clips</span>
+        <h2 class="section-title">The clips</h2>
+        <p style="color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 1.5rem; line-height: 1.7;">[Number] clips roll out across the week. When each one goes up, repost and engage with ours - or grab it from the assets folder and share your own.</p>
+
+        <div class="amplify-table-wrap">
+            <table class="amplify-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Clip</th>
+                        <th>Why it lands</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>[Clip 1 date]</td>
+                        <td style="color: var(--white); font-weight: 700; font-style: normal;">[Clip 1 title]</td>
+                        <td style="color: var(--text-muted); font-style: normal;">[One sentence on what makes this clip compelling and who it'll resonate with.]</td>
+                        <td><span class="link-value placeholder">Folder coming</span></td>
+                    </tr>
+                    <tr>
+                        <td>[Clip 2 date]</td>
+                        <td style="color: var(--white); font-weight: 700; font-style: normal;">[Clip 2 title]</td>
+                        <td style="color: var(--text-muted); font-style: normal;">[One sentence on what makes this clip compelling and who it'll resonate with.]</td>
+                        <td><span class="link-value placeholder">Folder coming</span></td>
+                    </tr>
+                    <tr>
+                        <td>[Clip 3 date]</td>
+                        <td style="color: var(--white); font-weight: 700; font-style: normal;">[Clip 3 title]</td>
+                        <td style="color: var(--text-muted); font-style: normal;">[One sentence on what makes this clip compelling and who it'll resonate with.]</td>
+                        <td><span class="link-value placeholder">Folder coming</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; margin-top: 1rem; margin-bottom: 0;">Same playbook as the episode: repost and engage with ours, or grab a clip from the folder and share your own.</p>
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- WHY THIS SECTION WORKS: Ways to Help (Pick One) - "Share the episode" is too vague to act on. "Here are three specific things you could do, pick whichever feels right" converts far better. The numbered card layout signals that these are discrete, manageable actions - not a homework list. The "or do them all" framing rewards the people who want to go further without pressuring anyone. The three levels (repost/engage, post your own channels, forward to one person) also ladder by effort - the easiest move first, the highest-impact personal move last. -->
+    <div class="section fade-up">
+        <span class="section-label">How to help</span>
+        <h2 class="section-title">Ways to help (pick one, or do them all)</h2>
+
+        <div class="ways-grid">
+
+            <div class="way-card">
+                <div class="way-number">1</div>
+                <div class="way-title">Repost and engage</div>
+                <div class="way-body">
+                    Anything we put out - the launch posts and every clip. Like, comment, repost. Easiest move, biggest impact. The first few hours are everything.
+                </div>
+            </div>
+
+            <div class="way-card">
+                <div class="way-number">2</div>
+                <div class="way-title">Post on your own channels</div>
+                <div class="way-body">
+                    LinkedIn, Instagram, a newsletter, a group chat - wherever you have people. Drop the show link (live at launch), tag the show, as many channels as you like.<br><br>
+                    <a href="#">[your linktree]</a> (live at launch, [Launch day])
+                </div>
+            </div>
+
+            <div class="way-card">
+                <div class="way-number">3</div>
+                <div class="way-title">Forward to one person</div>
+                <div class="way-body">
+                    Someone who would feel this one. A person who cares about [guest's world or episode topic]. A direct send drives more listens than a public post.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- WHY THIS SECTION WORKS: Handles / Tagging - Every helper who wants to post needs to look up the right @ before they can tag the show or the guest. That friction - "wait, what's their handle again?" - causes a meaningful number of people to just not bother. Listing exact handles for every platform removes that friction entirely. The attribution also matters algorithmically: posts that tag @yourpodcast get connected to the show's account, which extends reach into followers of followers. Guest handles are here for the same reason - you want to tag them right so they see it and the attribution is clean. -->
+    <div class="section fade-up">
+        <span class="section-label">Tagging</span>
+        <h2 class="section-title">Handles, for reference</h2>
+        <p style="color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 1.5rem; line-height: 1.7;">When you post, tag the show: @yourpodcast. Same handle on Instagram, TikTok, and YouTube. LinkedIn has no show handle - tag [Host Name] by name there.</p>
+
+        <div class="tag-group">
+            <span class="tag-group-label">[Your Podcast] (the show)</span>
+            <div class="tag-row">
+                <span class="tag-platform">Instagram</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">@yourpodcast</a></span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">TikTok</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">@yourpodcast</a></span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">YouTube</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">@yourpodcast</a></span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">LinkedIn</span>
+                <span class="tag-handle">Tag <a href="#" target="_blank" rel="noopener">[Host's LinkedIn]</a> by name</span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">Linktree</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">[your linktree]</a> (live at launch)</span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">Website</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">[yourpodcast.com]</a></span>
+            </div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; margin-top: 0.25rem; line-height: 1.6;">So we tag you right, here are [Guest]'s handles and [guest's org]'s handles:</p>
+
+        <div class="tag-group">
+            <span class="tag-group-label">[Guest Name]</span>
+            <div class="tag-row">
+                <span class="tag-platform">Instagram</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">@guesthandle</a></span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">TikTok</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">@guesthandle</a></span>
+            </div>
+        </div>
+
+        <div class="tag-group">
+            <span class="tag-group-label">[Guest's org]</span>
+            <div class="tag-row">
+                <span class="tag-platform">Instagram</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">@guestorghandle</a></span>
+            </div>
+            <div class="tag-row">
+                <span class="tag-platform">Website</span>
+                <span class="tag-handle"><a href="#" target="_blank" rel="noopener">[guestorg.com]</a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><hr></div>
+
+    <!-- Questions section - a warm, low-friction close. The page ends with a human contact point, not just a pile of links. -->
+    <div class="section fade-up">
+        <div class="help-section">
+            <h3>Questions?</h3>
+            <p>Reach out to [Host Name] at <a href="mailto:[host@email.com]" style="color: var(--yellow); text-decoration: none; font-weight: 600;">[host@email.com]</a>.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo-text">[YOUR PODCAST]</div>
+        <p>Made by the [Your Podcast] team.</p>
+    </footer>
+
+    <script>
+        // Fade-up observer - harmless progressive enhancement only.
+        // Sections are visible by default (opacity:1) and never depend on this firing.
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
